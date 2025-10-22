@@ -1,0 +1,107 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container text-center mt-5">
+    <h1 class="fw-bold mb-3 text-gradient">Welcome to Product Management System</h1>
+    <p class="lead text-muted mb-5">
+        Manage your products, employees, and inventory performance — all in one place.
+    </p>
+
+    <div class="row justify-content-center g-4">
+        <!-- Dashboard Card -->
+        <div class="col-md-3">
+            <div class="card shadow border-0 h-100 hover-card">
+                <div class="card-body">
+                    <i class="bi bi-bar-chart-line-fill fs-2 text-primary"></i>
+                    <h5 class="mt-3">Dashboard</h5>
+                    <p class="text-muted small">View overall inventory insights.</p>
+                    <a href="/Dashboard" class="btn btn-outline-primary btn-sm mt-2">
+                        <i class="bi bi-arrow-right-circle"></i> View Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Card -->
+        <div class="col-md-3">
+            <div class="card shadow border-0 h-100 hover-card">
+                <div class="card-body">
+                    <i class="bi bi-box-seam fs-2 text-success"></i>
+                    <h5 class="mt-3">Products</h5>
+                    <p class="text-muted small">Add, edit, or delete product data.</p>
+                    <a href="/Product" class="btn btn-outline-success btn-sm mt-2">
+                        <i class="bi bi-arrow-right-circle"></i> Manage Products
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Employees Card -->
+        <div class="col-md-3">
+            <div class="card shadow border-0 h-100 hover-card">
+                <div class="card-body">
+                    <i class="bi bi-people-fill fs-2 text-info"></i>
+                    <h5 class="mt-3">Employees</h5>
+                    <p class="text-muted small">Manage employee details & roles.</p>
+                    <a href="/Employee" class="btn btn-outline-info btn-sm mt-2">
+                        <i class="bi bi-arrow-right-circle"></i> Manage Employees
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    document.addEventListener('click', function (e) {
+        for (let i = 0; i < 10; i++) {
+            const bubble = document.createElement('span');
+            bubble.classList.add('bubble');
+            // randomize start position near click
+            bubble.style.left = e.clientX + (Math.random() * 40 - 20) + 'px';
+            bubble.style.top = e.clientY + (Math.random() * 40 - 20) + 'px';
+            bubble.style.setProperty('--x', (Math.random() - 0.5) * 100 + 'px');
+            bubble.style.setProperty('--y', -150 - Math.random() * 100 + 'px');
+            bubble.style.setProperty('--size', (Math.random() * 15 + 8) + 'px');
+            document.body.appendChild(bubble);
+
+            setTimeout(() => bubble.remove(), 2000);
+        }
+    });
+</script>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #f7f9fc, #eef3ff);
+        overflow-x: hidden;
+    }
+
+    /* 🫧 Bubble effect */
+    .bubble {
+        position: fixed;
+        width: var(--size);
+        height: var(--size);
+        background: rgba(102, 16, 242, 0.15);
+        border: 1px solid rgba(102, 16, 242, 0.3);
+        border-radius: 50%;
+        pointer-events: none;
+        animation: bubble-rise 2s ease-out forwards;
+        z-index: 9999;
+        box-shadow: 0 0 8px rgba(102, 16, 242, 0.2);
+    }
+
+    @@keyframes bubble-rise {
+        0% {
+            transform: translate(0, 0) scale(1);
+            opacity: 1;
+        }
+
+        100% {
+            transform: translate(var(--x), var(--y)) scale(1.5);
+            opacity: 0;
+        }
+    }
+</style>
+

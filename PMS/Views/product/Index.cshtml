@@ -1,0 +1,90 @@
+﻿@model List<dynamic>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>🛒 Product Management</h2>
+        <a class="btn btn-primary" href="/Product/Create">+ Add Product</a>
+    </div>
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Price (₹)</th>
+                <th>Quantity</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Name</td>
+                    <td>@item.Description</td>
+                    <td>@item.Price</td>
+                    <td>@item.Quantity</td>
+                    <td>
+                        <button class="btn btn-sm btn-info text-white view-btn"
+                                data-id="@item.Id">
+                            View
+                        </button>
+                        <a class="btn btn-sm btn-warning" href="/Product/Edit/@item.Id">Edit</a>
+                        <a class="btn btn-sm btn-danger" href="/Product/Delete/@item.Id"
+                           onclick="return confirm('Are you sure you want to delete this product?')">Delete</a>
+                    </td>
+
+                </tr>
+            }
+            <!-- Product Details Modal -->
+            <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header bg-primary text-white">
+                            <h5 class="modal-title" id="productModalLabel">Product Details</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p><strong>Name:</strong> <span id="prodName"></span></p>
+                            <p><strong>Description:</strong> <span id="prodDesc"></span></p>
+                            <p><strong>Price:</strong> ₹<span id="prodPrice"></span></p>
+                            <p><strong>Quantity:</strong> <span id="prodQty"></span></p>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </tbody>
+    </table>
+</div>
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $(".view-btn").click(function () {
+                var id = $(this).data("id");
+
+                $.ajax({
+                    url: "/Product/Details/" + id,
+                    type: "GET",
+                    success: function (data) {
+                        $("#prodName").text(data.name);
+                        $("#prodDesc").text(data.description);
+                        $("#prodPrice").text(data.price);
+                        $("#prodQty").text(data.quantity);
+
+                        var modal = new bootstrap.Modal(document.getElementById('productModal'));
+                        modal.show();
+                    },
+                    error: function () {
+                        alert("Error fetching product details.");
+                    }
+                });
+            });
+        });
+    </script>
+}

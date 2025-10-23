@@ -1,8 +1,0 @@
-[build]
-builder = "NIXPACKS"
-
-[build.env]
-DOTNET_VERSION = "8.0"
-
-[deploy]
-startCommand = "dotnet PMS.dll"

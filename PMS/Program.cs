@@ -1,7 +1,26 @@
+﻿using MySqlConnector;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// ✅ Test MySQL Connection (Aiven)
+try
+{
+    var connStr = builder.Configuration.GetConnectionString("DefaultConnection");
+    using var conn = new MySqlConnection(connStr);
+    conn.Open();
+    Console.WriteLine("✅ Connected successfully to Aiven MySQL!");
+}
+catch (Exception ex)
+{
+    Console.WriteLine("❌ Connection failed: " + ex.Message);
+}
+// ✅ Test ends here
 
 var app = builder.Build();
 
@@ -9,7 +28,6 @@ var app = builder.Build();
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -24,4 +42,4 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-app.Run();
+app.Run(); // ✅ Keep this ONCE

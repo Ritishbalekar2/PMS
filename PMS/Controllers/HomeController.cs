@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using PMS.Models;
+using MySqlConnector;
 
 namespace PMS.Controllers
 {
